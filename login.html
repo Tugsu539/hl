@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Auth with Verification</title>
+    
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Inter', -apple-system, sans-serif; }
+        
+        body { 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); 
+        }
+
+        .container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 24px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15); 
+            width: 100%;
+            max-width: 400px; 
+            text-align: center; 
+        }
+
+        h2 { color: #333; margin-bottom: 8px; font-size: 26px; }
+        .subtitle { color: #666; font-size: 14px; margin-bottom: 30px; line-height: 1.5; }
+
+        input { 
+            width: 100%; 
+            padding: 15px; 
+            margin: 10px 0; 
+            border: 2px solid #f0f0f0; 
+            border-radius: 12px; 
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: #4facfe; background: #fafafa; }
+
+        .btn { 
+            width: 100%; 
+            padding: 15px; 
+            border: none; 
+            border-radius: 12px; 
+            font-size: 16px;
+            font-weight: 700; 
+            cursor: pointer; 
+            margin-top: 12px; 
+            transition: 0.3s;
+        }
+
+        .login-btn { background: #4facfe; color: white; box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3); }
+        .login-btn:hover { background: #3e92db; transform: translateY(-2px); }
+
+        .signup-btn { background: #fff; color: #4facfe; border: 2px solid #4facfe; }
+        .signup-btn:hover { background: #f0f9ff; }
+
+        #status { 
+            margin-top: 25px; 
+            font-size: 14px; 
+            font-weight: 500; 
+            padding: 10px;
+            border-radius: 8px;
+            min-height: 40px;
+        }
+
+        .loading { opacity: 0.6; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="authBox">
+    <h2>Системд нэвтрэх</h2>
+    <p class="subtitle">Бүртгүүлсний дараа имэйл хаягаа <br>заавал баталгаажуулна уу.</p>
+    
+    <input type="email" id="email" placeholder="Имэйл хаяг">
+    <input type="password" id="password" placeholder="Нууц үг">
+    
+    <button class="btn login-btn" id="btnLogin">Нэвтрэх</button>
+    <button class="btn signup-btn" id="btnSignup">Бүртгүүлэх</button>
+    
+    <div id="status"></div>
+</div>
+
+<script>
+    // 1. Firebase Тохиргоо (Чиний бэлэн байгаа тохиргоо)
+    const firebaseConfig = {
+        apiKey: "AIzaSyDI--YRDstmatZ4UuKtc7-W0p_vgR8R-xs",
+        authDomain: "gameinfo-b2c23.firebaseapp.com",
+        projectId: "gameinfo-b2c23",
+        storageBucket: "gameinfo-b2c23.firebasestorage.app",
+        messagingSenderId: "915313930837",
+        appId: "1:915313930837:web:b684c528dcd93ea87c1adc"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const statusText = document.getElementById('status');
+    const authBox = document.getElementById('authBox');
+
+    function showStatus(msg, color, bgColor) {
+        statusText.innerText = msg;
+        statusText.style.color = color;
+        statusText.style.backgroundColor = bgColor;
+    }
+
+    // 2. Нэвтрэх логик
+    document.getElementById('btnLogin').addEventListener('click', () => {
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!email || !password) {
+            showStatus("Мэдээллээ бүрэн бөглөнө үү.", "#856404", "#fff3cd");
+            return;
+        }
+
+        authBox.classList.add('loading');
+        showStatus("Шалгаж байна...", "#004085", "#cce5ff");
+
+        auth.signInWithEmailAndPassword(email, password)
+            .then((userCredential) => {
+                const user = userCredential.user;
+
+                // ИМЭЙЛ БАТАЛГААЖУУЛАЛТ ШАЛГАХ
+                if (user.emailVerified) {
+                    showStatus("Амжилттай! Шилжиж байна...", "#155724", "#d4edda");
+                    setTimeout(() => { window.location.href = "index.html"; }, 1000);
+                } else {
+                    auth.signOut(); // Баталгаажаагүй бол системээс гаргана
+                    authBox.classList.remove('loading');
+                    showStatus("Та имэйлээ баталгаажуулна уу. Танд баталгаажуулах линк илгээсэн байгаа.", "#721c24", "#f8d7da");
+                }
+            })
+            .catch((error) => {
+                authBox.classList.remove('loading');
+                showStatus("Алдаа: Имэйл эсвэл нууц үг буруу байна.", "#721c24", "#f8d7da");
+            });
+    });
+
+    // 3. Бүртгүүлэх логик
+    document.getElementById('btnSignup').addEventListener('click', () => {
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (password.length < 6) {
+            showStatus("Нууц үг хамгийн багадаа 6 тэмдэгт байх ёстой.", "#856404", "#fff3cd");
+            return;
+        }
+
+        authBox.classList.add('loading');
+
+        auth.createUserWithEmailAndPassword(email, password)
+            .then((userCredential) => {
+                const user = userCredential.user;
+
+                // БАТАЛГААЖУУЛАХ ИМЭЙЛ ИЛГЭЭХ
+                user.sendEmailVerification().then(() => {
+                    auth.signOut();
+                    authBox.classList.remove('loading');
+                    emailInput.value = "";
+                    passwordInput.value = "";
+                    showStatus("Бүртгэл амжилттай! Танд баталгаажуулах имэйл илгээлээ. Линк дээр дараад нэвтэрнэ үү.", "#0c5460", "#d1ecf1");
+                });
+            })
+            .catch((error) => {
+                authBox.classList.remove('loading');
+                showStatus("Алдаа: " + error.message, "#721c24", "#f8d7da");
+            });
+    });
+</script>
+
+</body>
+</html>

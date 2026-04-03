@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IET Signup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-page">
+  <div class="login-shell">
+    <div class="login-left-panel">
+      <div class="login-brand">
+        <div class="brand-logo">IET</div>
+        <div>
+          <p class="brand-mini">SCHOOL PORTAL</p>
+          <h2>IET Dashboard</h2>
+        </div>
+      </div>
+
+      <div class="left-content">
+        <span class="tag">Create Account</span>
+        <h1>Шинэ бүртгэл үүсгэх</h1>
+        <p>
+          Өөрийн нэр, Gmail, нууц үгээ оруулаад шинэ бүртгэл үүсгэнэ.
+          Дараа нь тэр бүртгэлээрээ систем рүү нэвтэрнэ.
+        </p>
+      </div>
+    </div>
+
+    <div class="login-right-panel">
+      <div class="floating-glow glow-1"></div>
+      <div class="floating-glow glow-2"></div>
+
+      <div class="login-card-pro">
+        <div class="card-top">
+          <div>
+            <p class="card-mini">Create Account</p>
+            <h2>Бүртгүүлэх</h2>
+          </div>
+
+          <div class="card-top-actions">
+            <span class="status-pill">New User</span>
+            <a href="login.html" class="signup-mini-link">Нэвтрэх</a>
+          </div>
+        </div>
+
+<form id="signupForm" class="login-form-pro">
+  <div class="input-wrap">
+    <label for="signupName">Нэр</label>
+    <input id="signupName" type="text" placeholder="Таны нэр" required />
+  </div>
+
+  <div class="input-wrap">
+    <label for="signupEmail">Gmail</label>
+    <input id="signupEmail" type="email" placeholder="name@gmail.com" required />
+  </div>
+
+  <div class="input-wrap">
+    <label for="signupPassword">Нууц үг</label>
+    <input id="signupPassword" type="password" placeholder="••••••••" required />
+  </div>
+
+  <div class="input-wrap">
+    <label for="signupRole">Эрх</label>
+    <select id="signupRole" required>
+      <option value="student">Сурагч</option>
+      <option value="teacher">Багш</option>
+      <option value="admin">Админ</option>
+    </select>
+  </div>
+          <button type="submit" class="login-btn-pro">Бүртгүүлэх</button>
+          <p id="signupError" class="login-error"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script type="module" src="signup.js"></script>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>

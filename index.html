@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IET Сургуулийн портал</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<script>
+  if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">IET</div>
+      <div>
+        <p class="brand-eyebrow">School Portal</p>
+        <h2>IET Dashboard</h2>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="side-link active" href="index.html"><span>🏠</span><span>Нүүр</span></a>
+      <a class="side-link" href="portal.html"><span>✨</span><span>Үндсэн хэсгүүд</span></a>
+      <a class="side-link" href="student.html"><span>🎓</span><span>Сурагчийн самбар</span></a>
+      <a class="side-link" href="teacher.html"><span>🧑‍🏫</span><span>Багшийн самбар</span></a>
+      <a class="side-link" href="grades.html"><span>📊</span><span>Дүнгийн тайлан</span></a>
+    </nav>
+
+    <div class="sidebar-card">
+      <p class="brand-eyebrow">Active Mode</p>
+      <h3>Premium UI</h3>
+      <span>Тусдаа хуудсатай, илүү цэвэрхэн dashboard бүтэц.</span>
+    </div>
+  </aside>
+
+  <div class="content-area">
+    <header class="topbar">
+      <div>
+        <p class="topbar-eyebrow">IET • Техник технологийн политехник коллеж</p>
+        <h1>Сургуулийн удирдлагын нэгдсэн систем</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn">🔔 3</button>
+        <button class="topbar-btn primary" id="userBadge">Admin</button>
+        <button class="topbar-btn" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main class="container page-content">
+      <section class="home-hero-v2">
+        <div class="hero-home-card big premium-home-banner">
+          <div class="premium-home-badge-row">
+            <span class="hero-badge">IET • New Generation Portal</span>
+            <span class="mini-status-pill">2025–2026</span>
+          </div>
+
+          <div class="premium-home-grid">
+            <div class="premium-home-copy">
+              <h1>Сурагч, багш, админд зориулсан илүү цэвэрхэн, premium нүүр хуудас</h1>
+              <p>
+                Сургуулийн удирдлагын нэгдсэн системийг илүү орчин үеийн,
+                professional dashboard маягийн look-той болгож шинэчиллээ.
+                Хүссэн хэсэг рүүгээ шууд орж, мэдээллээ хурдан удирдах боломжтой.
+              </p>
+
+              <div class="hero-action-row">
+                <a class="primary-btn link-btn" href="student.html">Сурагчийн самбар</a>
+                <a class="secondary-btn link-btn" href="teacher.html">Багшийн самбар</a>
+                <a class="ghost-btn link-btn" href="grades.html">Дүнгийн тайлан</a>
+              </div>
+
+              <div class="home-metrics-row">
+                <div class="home-metric-card">
+                  <strong>3</strong>
+                  <span>Үндсэн эрх</span>
+                </div>
+                <div class="home-metric-card">
+                  <strong>9</strong>
+                  <span>Хичээлийн модуль</span>
+                </div>
+                <div class="home-metric-card accent">
+                  <strong>96%</strong>
+                  <span>Системийн идэвх</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="premium-home-preview">
+              <div class="preview-panel preview-top">
+                <div class="preview-panel-head">
+                  <span class="preview-dot"></span>
+                  <span class="preview-dot"></span>
+                  <span class="preview-dot"></span>
+                </div>
+                <div class="preview-chart-card">
+                  <div class="preview-chart-top">
+                    <div>
+                      <p>Нийт дундаж</p>
+                      <h3>90%</h3>
+                    </div>
+                    <span>+12%</span>
+                  </div>
+                  <div class="fake-bars">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="preview-mini-grid">
+                <div class="preview-mini-card">
+                  <p>Сурагч</p>
+                  <strong>21</strong>
+                </div>
+                <div class="preview-mini-card">
+                  <p>Багш</p>
+                  <strong>86</strong>
+                </div>
+                <div class="preview-mini-card wide">
+                  <p>Шинэ мэдэгдэл</p>
+                  <strong>14</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-shortcut-grid-v2">
+          <a class="home-shortcut-card premium-shortcut" href="portal.html">
+            <div class="shortcut-top-row">
+              <div class="shortcut-icon">✨</div>
+              <span class="shortcut-badge">Quick Access</span>
+            </div>
+            <h3>Үндсэн хэсгүүд</h3>
+            <p>Portal entry, удирдлагын үндсэн модуль, хурдан шилжилт.</p>
+            <span class="shortcut-link-text">Нээх →</span>
+          </a>
+
+          <a class="home-shortcut-card premium-shortcut" href="student.html">
+            <div class="shortcut-top-row">
+              <div class="shortcut-icon">🎓</div>
+              <span class="shortcut-badge">Student</span>
+            </div>
+            <h3>Сурагчийн самбар</h3>
+            <p>Дүн, ирц, мэдэгдэл, сурагчийн мэдээллийн нэгдсэн хуудас.</p>
+            <span class="shortcut-link-text">Нээх →</span>
+          </a>
+
+          <a class="home-shortcut-card premium-shortcut" href="teacher.html">
+            <div class="shortcut-top-row">
+              <div class="shortcut-icon">🧑‍🏫</div>
+              <span class="shortcut-badge green">Teacher</span>
+            </div>
+            <h3>Багшийн самбар</h3>
+            <p>Дүн оруулах, үнэлгээ засах, тайлан гаргах багшийн хэсэг.</p>
+            <span class="shortcut-link-text">Нээх →</span>
+          </a>
+
+          <a class="home-shortcut-card premium-shortcut" href="grades.html">
+            <div class="shortcut-top-row">
+              <div class="shortcut-icon">📊</div>
+              <span class="shortcut-badge purple">Report</span>
+            </div>
+            <h3>Дүнгийн тайлан</h3>
+            <p>Жилийн нэгтгэл, карточ харагдац, тайлангийн хуудас.</p>
+            <span class="shortcut-link-text">Нээх →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script type="module" src="auth.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

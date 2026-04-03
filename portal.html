@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Үндсэн хэсгүүд • IET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<script>
+  if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">IET</div>
+      <div>
+        <p class="brand-eyebrow">School Portal</p>
+        <h2>IET Dashboard</h2>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="side-link" href="index.html"><span>🏠</span><span>Нүүр</span></a>
+      <a class="side-link active" href="portal.html"><span>✨</span><span>Үндсэн хэсгүүд</span></a>
+      <a class="side-link" href="student.html"><span>🎓</span><span>Сурагчийн самбар</span></a>
+      <a class="side-link" href="teacher.html"><span>🧑‍🏫</span><span>Багшийн самбар</span></a>
+      <a class="side-link" href="grades.html"><span>📊</span><span>Дүнгийн тайлан</span></a>
+    </nav>
+
+    <div class="sidebar-card">
+      <p class="brand-eyebrow">Portal</p>
+      <h3>Үндсэн хэсгүүд</h3>
+      <span>Системийн гол module-ууд.</span>
+    </div>
+  </aside>
+
+  <div class="content-area">
+    <header class="topbar">
+      <div>
+        <p class="topbar-eyebrow">Portal Overview</p>
+        <h1>Үндсэн хэсгүүд</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn primary" id="userBadge">Admin</button>
+        <button class="topbar-btn" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main class="container page-content">
+      <section class="portal-entry-grid standalone">
+        <article class="portal-entry-card student-entry premium-entry">
+          <div class="entry-glow"></div>
+          <div class="portal-entry-top">
+            <div class="portal-entry-icon">🎓</div>
+            <span class="entry-chip">Student Portal</span>
+          </div>
+          <div class="portal-entry-content">
+            <p class="eyebrow">Үндсэн хэсэг</p>
+            <h2>Сурагчийн хэсэг</h2>
+            <p>Дүн, ирц, мэдэгдэл, тайлангаа нэг дороос хянах зориулалттай.</p>
+            <div class="entry-points"><span>Дүн харах</span><span>Ирц шалгах</span><span>Мэдэгдэл</span></div>
+            <div class="entry-actions"><a class="primary-btn link-btn" href="student.html">Орох</a></div>
+          </div>
+        </article>
+
+        <article class="portal-entry-card teacher-entry premium-entry">
+          <div class="entry-glow"></div>
+          <div class="portal-entry-top">
+            <div class="portal-entry-icon">🧑‍🏫</div>
+            <span class="entry-chip green">Teacher Portal</span>
+          </div>
+          <div class="portal-entry-content">
+            <p class="eyebrow">Үндсэн хэсэг</p>
+            <h2>Багшийн хэсэг</h2>
+            <p>Дүн шивэх, засах, сурагчийн үнэлгээ шинэчлэх зориулалттай.</p>
+            <div class="entry-points"><span>Дүн оруулах</span><span>Засах</span><span>Экспорт</span></div>
+            <div class="entry-actions"><a class="secondary-btn link-btn" href="teacher.html">Орох</a></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

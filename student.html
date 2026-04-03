@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сурагчийн самбар • IET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<script>
+  if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">IET</div>
+      <div>
+        <p class="brand-eyebrow">School Portal</p>
+        <h2>IET Dashboard</h2>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="side-link" href="index.html"><span>🏠</span><span>Нүүр</span></a>
+      <a class="side-link" href="portal.html"><span>✨</span><span>Үндсэн хэсгүүд</span></a>
+      <a class="side-link active" href="student.html"><span>🎓</span><span>Сурагчийн самбар</span></a>
+      <a class="side-link" href="teacher.html"><span>🧑‍🏫</span><span>Багшийн самбар</span></a>
+      <a class="side-link" href="grades.html"><span>📊</span><span>Дүнгийн тайлан</span></a>
+    </nav>
+
+    <div class="sidebar-card">
+      <p class="brand-eyebrow">Student</p>
+      <h3>Сурагчийн page</h3>
+      <span>Дүн, ирц, мэдэгдэл.</span>
+    </div>
+  </aside>
+
+  <div class="content-area">
+    <header class="topbar">
+      <div>
+        <p class="topbar-eyebrow">Student Dashboard</p>
+        <h1>Сурагчийн самбар</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn primary" id="userBadge">Admin</button>
+        <button class="topbar-btn" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main class="container page-content">
+      <section class="dashboard-grid single-page-grid">
+        <article class="info-card student-panel page-card-full">
+          <div class="section-head">
+            <div><p class="eyebrow">Сурагчийн хэсэг</p><h2>Миний дүн</h2></div>
+            <span class="soft-chip">12-р анги</span>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-card"><span>Нийт дундаж</span><strong id="studentAverage">90%</strong></div>
+            <div class="summary-card"><span>Ирц</span><strong>96%</strong></div>
+            <div class="summary-card"><span>Мэдэгдэл</span><strong>3</strong></div>
+          </div>
+
+          <div id="studentSubjectList" class="subject-list"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
